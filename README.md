@@ -1,45 +1,72 @@
-# Secret Core • Midnight Iris
+# Secret Core | Midnight Iris
 
-## Publish the updated site
+Secret Core is my personal engineering portfolio, documenting my projects, development progress, and the technical concepts I learn along the way.
 
-Open the standalone preview outside the website folder to review the sample copy. It is a snapshot. Only upload the contents of the website folder to the root of secretcoreserver/secretcoreserver.github.io on main. Keep the assets folder intact. Back up any existing edits first. Use Add file → Upload files, review the changes and commit. In Settings → Pages choose Deploy from a branch, main, / (root), Save. Check Actions for deployment and open https://secretcoreserver.github.io/. Leave any existing custom domain settings alone. Cloudflare is optional and requires your own domain.
+## Website structure
 
-## Post an update
+The website is built using HTML, CSS, and JavaScript and is hosted through GitHub Pages.
 
-On the live site choose Journal → Edit on GitHub. Sign in as the repository owner. You can also open journal.md on GitHub and click the pencil. The public link only opens GitHub's editor. GitHub controls who can commit.
+Project information and development updates are stored separately from the website's design, making it easier to maintain and expand.
 
-Paste this example immediately below the first heading, above the previous entries. Replace the date, title, status and text with what actually happened. Leave a blank line between paragraphs.
+| File | Purpose |
+|---|---|
+| `index.html` | Main website structure |
+| `assets/style.css` | Website styling and animations |
+| `assets/app.js` | Navigation and functionality |
+| `assets/projects.js` | Project information |
+| `assets/topics.js` | Interactive overview cards |
+| `journal.md` | Development updates |
+
+## Posting an update
+
+Development updates are recorded in `journal.md`. Each entry follows the same format:
 
 ```md
 ## 2026-12-20 | nas | In progress | Testing a file restore | Storage, Security
 
-I tried … and observed … . I learned … .
+Tested the process of restoring archived files and verified that the recovered files were accessible.
 
-Next: Describe the next test.
+Next: Evaluate additional backup methods.
 ```
 
-Use exactly Planned, In progress or Milestone complete. Use YYYY-MM-DD. The latest date wins, with the top entry winning ties. Future dates appear immediately. A line starting with Next: in its own paragraph replaces the project’s next step. Use plain text in paragraphs. The site reads this specific Markdown format, not arbitrary Markdown or HTML. Avoid extra pipes in titles. Entries appear in Journal and on the matching project. The three newest also appear on Overview. The counts update automatically. The homepage uses the first three projects marked featured in assets/projects.js. Edit home() in assets/app.js to change the main heading or focus panel.
+Each heading contains the date, project ID, development status, title, and optional categories.
 
-Choose Commit changes and commit to main, or merge your pull request. Wait for Pages to publish, refresh Journal and check the project. Commit a correction if needed. All repository content and history may be public. Never include tokens, passwords, private addresses or raw logs.
+Projects use three development statuses:
 
-## Edit a card
+- Planned
+- In progress
+- Milestone complete
 
-Open assets/topics.js. Under homelab, locate the card by its title, for example Storage.
+The website automatically organizes entries by date and uses each project's most recent entry to determine its current status. Entries sharing the same date appear in the order they are written.
 
-- summary appears on the card and in the popup.
-- facts supplies the three values. Change the Capacity value here after a drive upgrade. Also update the Archive drive value in specs if the hardware changes.
-- detail explains how it works. next describes the test or next action for this topic.
-- title connects the card to its journal entries. Use matching spelling and capitalization in journal.md.
+The `Next:` paragraph updates the project's next objective.
 
-To add popup cards to another project, copy the homelab object under a new project ID, separate objects with a comma and replace the content. Use an empty related array for a standalone project. Projects without custom cards still display their description, completed work, engineering topics, next step and Build Log.
+New entries appear in the Journal and corresponding Build Log. The three most recent updates also appear on the homepage.
 
-## Connect entries to filters
+## Overview cards
 
-Use a fifth field after the title for comma-separated categories. For example, append `| Storage, Networking` to a NAS entry to show the same note under both filters. The category field is optional. Untagged entries appear under All categories.
+Interactive cards are configured in `assets/topics.js`. Each card provides additional information about a specific component of a project.
 
-The homelab timeline also includes nas and core notes through the related list in assets/topics.js. Status and next steps only change on the project named in the entry. Each note appears once in the main journal. Add new notes to journal.md rather than editing the standalone preview.
+- `title` — Technical category.
+- `summary` — Brief description.
+- `facts` — Technical specifications.
+- `detail` — How the component works.
+- `next` — Future improvements or testing.
+
+For example, upgrading the server's storage would involve updating the capacity in the Storage card and the project's hardware specifications.
+
+## Build Log filtering
+
+Journal entries can belong to multiple categories.
+
+Adding `Storage, Networking` to an entry allows it to appear under both category filters. Selecting All categories displays the complete timeline.
+
+Overview cards also link directly to their corresponding filtered Build Logs.
+
+Related projects are connected through the `related` property in `assets/topics.js`. This allows the homelab to include NAS and Ubuntu development updates without duplicating entries.
 
 ## Project IDs
+
 - homelab — Proxmox homelab
 - nas — Private NAS & archive
 - core — Ubuntu service platform
@@ -61,6 +88,28 @@ The homelab timeline also includes nas and core notes through the related list i
 - minecraft — Minecraft server
 - ai — Local AI experimentation
 
-## Add a new project
+## Adding a project
 
-In assets/projects.js copy a project object inside the projects array, give it a unique lowercase id and update the other fields. Separate objects with commas. The done list is the initial summary and later progress appears below in the journal. Use the new id for future updates. Colors are in assets/style.css. To test locally run python -m http.server 8000 inside the website folder and visit http://localhost:8000/. Opening index.html directly may block journal loading.
+New projects are defined in `assets/projects.js` using a unique project ID.
+
+The project definition contains its description, initial status, completed work, engineering topics, and next steps. Additional development progress is recorded in `journal.md`.
+
+The website automatically updates its project listings and statistics when a new project is added.
+
+## Local development
+
+To test the website locally, run the following command from the website directory:
+
+```bash
+python -m http.server 8000
+```
+
+Open http://localhost:8000/ in a browser.
+
+A local server allows the website to load journal entries correctly.
+
+## Deployment
+
+The website is hosted through GitHub Pages and automatically deploys changes committed to the main branch.
+
+https://secretcoreserver.github.io/
