@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Core</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div id="warning" role="alert"></div>
+
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="24" y2="24"><stop offset="0" style="stop-color:var(--mauve)"/><stop offset=".4" style="stop-color:var(--blue)"/><stop offset=".7" style="stop-color:var(--teal)"/><stop offset="1" style="stop-color:var(--mauve)"/><animateTransform id="cga" attributeName="gradientTransform" type="rotate" from="0 13 13" to="360 13 13" dur="8s" repeatCount="indefinite"/></linearGradient></defs><path d="M4.2 9.5 5 2.5l5.2 4.3q2.8-.8 5.6 0L21 2.5l.8 7q2.6 3.6 1.3 7.8-2.2 6.2-10.1 6.2T2.9 17.3q-1.3-4.2 1.3-7.8z" fill="none" stroke="url(#cg)" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="9.3" cy="14.2" rx="1.4" ry="1.9" fill="url(#cg)"/><ellipse cx="16.7" cy="14.2" rx="1.4" ry="1.9" fill="url(#cg)"/><path d="M11.7 17.6h2.6L13 19z" fill="url(#cg)"/></svg>
+      secret core
+    </a>
+    <nav aria-label="Main">
+      <a href="#home" data-v="home">home</a>
+      <a href="#projects" data-v="projects">projects</a>
+      <a href="#journal" data-v="journal">journal</a>
+      
+      <a href="https://github.com/secretcoreserver">github ↗</a>
+    <button id="pet" aria-pressed="true" title="Hide capybara" aria-label="Flying capybara"></button></nav>
+  </div>
+</header>
+
+
+<main id="home" class="view on">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>From microcontrollers<br><span class="flare">to home servers.</span></h1>
+        <p>I’m building a home lab and an ESP32 laundry monitor. These are my notes on the hardware I choose, the code I write and what I learn when a test fails.</p>
+        <div class="btns">
+          <a class="btn" href="#projects">Explore projects <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <section class="goal" aria-labelledby="goal-t">
+        <div class="goal-in">
+          <div class="gtop">
+            <div>
+              <div class="kicker">Current goal</div>
+              <h2 id="goal-t">Home server and private storage</h2>
+            </div>
+            <div class="ring"><svg viewBox="0 0 140 140" role="img" aria-labelledby="pct"><circle cx="70" cy="70" r="56" stroke="var(--s0)"/><circle id="arc" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86" transform="rotate(-90 70 70)"/><text id="pct" x="70" y="81" text-anchor="middle"></text></svg></div>
+          </div>
+          <ul class="steps" id="steps"></ul>
+          <div id="next"></div>
+          <div class="gfoot"><span id="cnt"></span></div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+
+
+  <div class="wrap">
+    <section class="updates" aria-labelledby="tl-t">
+      <div class="head"><h2 id="tl-t"><button id="toggle" aria-expanded="true" aria-controls="tl">Latest updates<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></h2><a href="#journal">Full journal →</a></div>
+      <ol class="tl" id="tl"></ol>
+    </section>
+    
+  </div>
+
+
+  <div class="wrap">
+    <section class="feat" aria-labelledby="ft-t">
+      <div class="head"><h2 id="ft-t">Featured projects</h2><a href="#projects" style="color:var(--mauve)">All projects →</a></div>
+      <div class="grid" id="feat"></div>
+    </section>
+    <section class="card mscard" aria-labelledby="ms-t">
+      <div class="head"><h2 id="ms-t">Milestones</h2><span><strong id="ms-n"></strong> reached</span></div>
+      <ul class="ms" id="ms"></ul>
+    </section>
+  </div>
+</main>
+
+
+<main id="projects" class="view">
+  <div class="wrap page">
+    <h1>Projects</h1>
+    <p class="lede">Explore my builds by status. A milestone marks a working stage of a project.</p>
+    <div class="filters" id="filters">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="active" aria-pressed="false">Active</button>
+      <button type="button" data-f="done" aria-pressed="false">Milestones</button>
+      <button type="button" data-f="planned" aria-pressed="false">Planned</button>
+    </div>
+    <div class="grid" id="plist"></div>
+  </div>
+</main>
+
+
+<main id="journal" class="view">
+  <div class="wrap page">
+    <h1>Journal</h1>
+    <p class="lede">Build notes, mistakes and small wins, newest first.</p>
+    <div id="entries"></div>
+  </div>
+</main>
+
+
+
+<div id="capy" aria-hidden="true"></div>
+<div id="trail" aria-hidden="true"></div>
+
+<main id="project" class="view"><div class="wrap page" id="detail"></div></main>
+<footer>
+  <div class="wrap">
+    <span><b>secret core</b> · from microcontrollers to home servers</span>
+    <nav aria-label="Footer">
+      <a href="#home">home</a>
+      <a href="#projects">projects</a>
+      <a href="#journal">journal</a>
+      <a href="https://github.com/secretcoreserver">github ↗</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/projects.js"></script>
+<script src="assets/topics.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/mascot.js"></script>
+</body></html>
