@@ -1,66 +1,154 @@
-# Secret Core | Midnight 
+# Secret Core | Midnight Iris
 
-## Publish the updated site
+Secret Core is a personal engineering portfolio documenting my work across computer engineering, embedded systems, self-hosted infrastructure, networking, and software development.
 
-Open the standalone preview outside the website folder to review the sample copy. It is a snapshot. Only upload the contents of the website folder to the root of secretcoreserver/secretcoreserver.github.io on main. Keep the assets folder intact. Back up any existing edits first. Use Add file → Upload files, review the changes and commit. In Settings → Pages choose Deploy from a branch, main, / (root), Save. Check Actions for deployment and open https://secretcoreserver.github.io/. Leave any existing custom domain settings alone. Cloudflare is optional and requires your own domain.
+The website serves as an ongoing record of my projects, including their development, technical implementations, challenges, and future improvements.
 
-## Post an update
+## Website Structure
 
-On the live site choose Journal → Edit on GitHub. Sign in as the repository owner. You can also open journal.md on GitHub and click the pencil. The public link only opens GitHub's editor. GitHub controls who can commit.
+The portfolio is divided into three main sections.
 
-Paste this example immediately below the first heading, above the previous entries. Replace the date, title, status and text with what actually happened. Leave a blank line between paragraphs.
+### Overview
+
+The homepage provides a summary of my engineering projects and current areas of development. It displays featured projects, project statistics, and recent development updates.
+
+The statistics and latest updates are generated automatically from the project's information and development journal.
+
+### Projects
+
+The Projects section organizes projects according to their current development status:
+
+- **Planned** — Projects intended for future development.
+- **In progress** — Projects currently being developed or tested.
+- **Milestone complete** — Projects that have reached a significant development objective.
+
+Each project has its own page containing an overview, technical information, development history, and next steps.
+
+Projects with multiple technical components can also include interactive overview cards. These cards provide more detailed explanations of individual systems without overcrowding the main project page.
+
+### Journal
+
+The Journal contains a chronological record of development across all projects.
+
+Entries document implementations, experiments, troubleshooting, design decisions, and lessons learned throughout development.
+
+The journal also supplies the development timelines displayed on individual project pages.
+
+## Technical Implementation
+
+The website is built using HTML, CSS, JavaScript, and Markdown. It is hosted through GitHub Pages.
+
+The content and presentation are separated so that project information can be updated independently of the website's design.
+
+| Technology | Purpose |
+|---|---|
+| HTML | Website structure |
+| CSS | Layout, visual design, responsiveness, and animations |
+| JavaScript | Dynamic content, navigation, filtering, and interactive components |
+| Markdown | Development journal and project updates |
+| GitHub Pages | Website hosting and deployment |
+
+## File Structure
+
+| File | Responsibility |
+|---|---|
+| `index.html` | Main website structure |
+| `journal.md` | Development journal |
+| `assets/projects.js` | Project information, specifications, and initial development status |
+| `assets/topics.js` | Interactive technical cards and related project configurations |
+| `assets/app.js` | Content rendering, navigation, filtering, and website functionality |
+| `assets/style.css` | Visual theme, layout, and animations |
+| `README.md` | Website documentation |
+
+The website generates its project pages and development timelines from these files, reducing the need to manually maintain separate HTML pages.
+
+## Development Journal
+
+All development updates are maintained in `journal.md`.
+
+Each entry identifies the project, date, development status, title, and relevant technical categories.
+
+### Entry Format
 
 ```md
 ## 2026-12-20 | nas | In progress | Testing a file restore | Storage, Security
 
-I tried … and observed … . I learned … .
+Tested the process of restoring archived files to verify
+that the storage system can recover data successfully.
 
-Next: Describe the next test.
+Next: Evaluate additional backup and recovery methods.
 ```
 
-Use exactly Planned, In progress or Milestone complete. Use YYYY-MM-DD. The latest date wins, with the top entry winning ties. Future dates appear immediately. A line starting with Next: in its own paragraph replaces the project’s next step. Use plain text in paragraphs. The site reads this specific Markdown format, not arbitrary Markdown or HTML. Avoid extra pipes in titles. Entries appear in Journal and on the matching project. The three newest also appear on Overview. The counts update automatically. The homepage uses the first three projects marked featured in assets/projects.js. Edit home() in assets/app.js to change the main heading or focus panel.
+The heading contains five fields:
 
-Choose Commit changes and commit to main, or merge your pull request. Wait for Pages to publish, refresh Journal and check the project. Commit a correction if needed. All repository content and history may be public. Never include tokens, passwords, private addresses or raw logs.
+| Field | Description |
+|---|---|
+| Date | Date of the development update |
+| Project ID | Identifies the associated project |
+| Status | Current development status |
+| Title | Brief description of the milestone |
+| Categories | Optional technical classifications |
 
-## Edit a card
+Dates use the `YYYY-MM-DD` format. Status values must match one of the three supported development statuses.
 
-Open assets/topics.js. Under homelab, locate the card by its title, for example Storage.
+Entries are organized chronologically, with the most recent updates displayed first. When multiple entries share the same date, their order in the journal determines their display order.
 
-- summary appears on the card and in the popup.
-- facts supplies the three values. Change the Capacity value here after a drive upgrade. Also update the Archive drive value in specs if the hardware changes.
-- detail explains how it works. next describes the test or next action for this topic.
-- title connects the card to its journal entries. Use matching spelling and capitalization in journal.md.
+The most recent entry for a project determines its displayed development status. An entry containing a separate `Next:` paragraph also updates the project's next development objective.
 
-To add popup cards to another project, copy the homelab object under a new project ID, separate objects with a comma and replace the content. Use an empty related array for a standalone project. Projects without custom cards still display their description, completed work, engineering topics, next step and Build Log.
+Entries become visible once published, including entries with future dates.
 
-## Connect entries to filters
+### Updating the Journal
 
-Use a fifth field after the title for comma-separated categories. For example, append `| Storage, Networking` to a NAS entry to show the same note under both filters. The category field is optional. Untagged entries appear under All categories.
+New entries can be added by editing `journal.md` directly or selecting **Edit on GitHub** from the website's Journal section.
 
-The homelab timeline also includes nas and core notes through the related list in assets/topics.js. Status and next steps only change on the project named in the entry. Each note appears once in the main journal. Add new notes to journal.md rather than editing the standalone preview.
+Add new entries beneath the main journal heading, above previous entries. Keep paragraphs separated by blank lines and follow the existing heading format.
 
-## Project IDs
-- homelab — Proxmox homelab
-- nas — Private NAS & archive
-- core — Ubuntu service platform
-- laundry — Smart laundry monitor
-- portfolio — Engineering portfolio
-- polarcentre — Polarcentre dashboard
-- vpn — Self-hosted WireGuard
-- ha — Home Assistant
-- backend — Sensor API & database
-- mobile — Smart home mobile app
-- pc — PC control center
-- jellyfin — Jellyfin media server
-- media-ui — Custom media interface
-- archive — Expandable media archive
-- oven — Oven notification device
-- motion — Motion & ambient light
-- door — Door closer prototype
-- streamdeck — Touchscreen control deck
-- minecraft — Minecraft server
-- ai — Local AI experimentation
+The website uses a structured Markdown format to interpret entries. Additional pipe characters in titles and unsupported HTML or Markdown formatting should be avoided.
 
-## Add a new project
+Once an update is committed and published, it automatically appears in:
 
-In assets/projects.js copy a project object inside the projects array, give it a unique lowercase id and update the other fields. Separate objects with commas. The done list is the initial summary and later progress appears below in the journal. Use the new id for future updates. Colors are in assets/style.css. To test locally run python -m http.server 8000 inside the website folder and visit http://localhost:8000/. Opening index.html directly may block journal loading.
+- The main Journal.
+- The corresponding project's Build Log.
+- Relevant technical category filters.
+- The homepage's Latest Updates section, if it is among the three most recent entries.
+
+Project statistics are also updated automatically.
+
+## Interactive Technical Cards
+
+Larger projects are divided into technical categories that describe individual components of the system.
+
+For example, the Proxmox homelab includes four categories:
+
+| Category | Focus |
+|---|---|
+| Virtualization | Hypervisor, virtual machines, and containers |
+| Storage | Network storage, filesystems, and archive management |
+| Security | Authentication, access restrictions, and service isolation |
+| Networking | Network configuration, virtual bridges, and connectivity |
+
+Selecting a card opens a popup containing additional technical information, specifications, implementation details, and future objectives.
+
+Each popup also provides access to its corresponding filtered Build Log.
+
+### Updating Technical Cards
+
+Technical card content is maintained in `assets/topics.js`.
+
+Each card contains the following properties:
+
+| Property | Purpose |
+|---|---|
+| `title` | Name of the technical category |
+| `summary` | Short description displayed on the card and popup |
+| `facts` | Key technical specifications |
+| `detail` | Explanation of the implementation |
+| `next` | Upcoming development objective |
+
+For example, after expanding the server's storage capacity, the Storage card's capacity specification can be updated in `facts`. The project's hardware specifications should also be updated where applicable.
+
+The card title is used to associate the category with development journal entries. Category names should therefore use consistent spelling and capitalization.
+
+Additional projects can use the same interactive card system by defining their own categories under their project ID in `assets/topics.js`.
+
+Projects without custom technical cards retain their standard overview, completed work, engineering topics, next
