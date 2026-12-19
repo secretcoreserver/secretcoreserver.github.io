@@ -1,4 +1,4 @@
-# Secret Core • Midnight Iris
+# Secret Core | Midnight
 
 ## First publication
 
