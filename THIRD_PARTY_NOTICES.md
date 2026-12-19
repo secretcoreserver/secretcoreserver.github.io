@@ -1,0 +1,2 @@
+Secret Core Midnight Iris, revised 2026-12-19. Distributed under GPL-3.0 with source. The original portfolio adapted willbara/Polarcentre (8ab17cea3a466feff8bfd72b9285db92d277f684). This version replaces the layout and scripts and retains the font declarations and bundled fonts. https://github.com/willbara/polarcentre
+Inter and JetBrains Mono are distributed under the SIL Open Font License. See assets/fonts for both licenses.
