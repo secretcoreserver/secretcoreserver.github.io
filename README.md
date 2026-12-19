@@ -1,2 +1,2 @@
-# secret.github.io
+# secretcoreserver.github.io
 My portfolio and project documentation
