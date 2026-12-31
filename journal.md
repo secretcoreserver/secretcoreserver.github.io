@@ -1,6 +1,6 @@
 # Build journal
 
-## 2026-12-19 | portfolio | In progress | Giving each build a history | Design, Documentation
+## 2026-12-19 | portfolio | In progress | Cards | Design, Documentation
 
 A project card tells me where a build stands today. I also want to remember what went wrong on the way there. I picked Midnight Iris for this portfolio and organized my notes so a single entry can update both the journal and the project page.
 
@@ -12,7 +12,7 @@ I reviewed Polarcentre’s deployment notes. Its Python server can run as a syst
 
 Next: Create a dedicated Debian container and check its network access before installing Polarcentre.
 
-## 2026-12-18 | laundry | In progress | From a vibration trace to an enclosure | Sensing, Enclosure
+## 2026-12-18 | laundry | In progress | Vibration chip 3d print | Sensing, Enclosure
 
 I connected a motion sensor to an ESP32 over I²C and watched the readings change as I rotated and shook the board. A simple threshold has a problem. A single bump can look like the start of a wash cycle.
 
@@ -20,7 +20,7 @@ I also tested the OLED and worked on a snap-fit case in Fusion 360. I checked th
 
 Next: Record a full cycle and compare sustained vibration with isolated bumps.
 
-## 2026-12-18 | core | Milestone complete | The VM was running. Why was the terminal blank? | Virtualization, Console
+## 2026-12-18 | core | Milestone complete | VM terminal adjustment | Virtualization, Console
 
 I could log in through the graphical console, but the serial window just waited. I checked the virtual serial port in Proxmox and the login service inside Ubuntu. Sending test text through the port confirmed the connection, and I got the serial console working.
 
